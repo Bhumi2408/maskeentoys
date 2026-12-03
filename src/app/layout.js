@@ -78,6 +78,11 @@ export default function RootLayout({ children }) {
             gtag('js', new Date());
           `}
         </Script>
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-N2SGXG8N"
+          strategy="afterInteractive"
+        />
       </head>
       <body
         className={`${sourceSans.variable} ${capriola.variable} ${loveYaLikeASister.variable} font-source antialiased`}
