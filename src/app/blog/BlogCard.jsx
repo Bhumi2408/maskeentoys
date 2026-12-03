@@ -35,10 +35,12 @@ export default function BlogCard({ blog }) {
 
       <div className="flex flex-col flex-1 p-5 sm:p-6">
         <div className="flex items-center gap-4 text-[11px] sm:text-xs text-[#8a8a8a]">
-          <span className="flex items-center gap-1.5">
-            <Calendar size={13} />
-            {formatDate(blog.date)}
-          </span>
+          {blog.date && (
+            <span className="flex items-center gap-1.5">
+              <Calendar size={13} />
+              {formatDate(blog.date)}
+            </span>
+          )}
           <span className="flex items-center gap-1.5">
             <User size={13} />
             {blog.author}

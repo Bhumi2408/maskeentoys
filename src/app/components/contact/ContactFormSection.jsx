@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { submitToAllWeb3Forms } from "../../data/web3forms";
 
-export default function ContactFormSection() {
+export default function ContactFormSection({ formOnly = false }) {
   const router = useRouter();
   const [status, setStatus] = useState("idle"); 
 
@@ -49,6 +49,104 @@ export default function ContactFormSection() {
       setStatus("error");
     }
   };
+
+  const form = (
+    <form
+      onSubmit={handleSubmit}
+      className="mt-8 sm:mt-10 max-w-[700px] mx-auto flex flex-col gap-4"
+    >
+      {/* 🛑 Honeypot / Bot-check field — screen reader + real users ko nahi dikhega */}
+      <input
+        type="checkbox"
+        name="botcheck"
+        className="hidden"
+        style={{ display: "none" }}
+        tabIndex={-1}
+        autoComplete="off"
+      />
+
+      <div className="grid sm:grid-cols-2 gap-4">
+        <input
+          type="text"
+          name="first_name"
+          placeholder="First Name"
+          required
+          className="rounded-md border border-[#00000020] bg-white px-4 py-3 text-sm outline-none focus:border-[#F15D87] transition"
+        />
+        <input
+          type="text"
+          name="last_name"
+          placeholder="Last Name"
+          className="rounded-md border border-[#00000020] bg-white px-4 py-3 text-sm outline-none focus:border-[#F15D87] transition"
+        />
+      </div>
+
+      <select
+        name="subject"
+        required
+        defaultValue=""
+        className="rounded-md border border-[#00000020] bg-white px-4 py-3 text-sm outline-none focus:border-[#F15D87] transition text-[#5F5F5F]"
+      >
+        <option value="" disabled>
+          Select Subject
+        </option>
+        <option value="General Inquiry">General Inquiry</option>
+        <option value="Product Inquiry">Product Inquiry</option>
+        <option value="Bulk / Wholesale Order">Bulk / Wholesale Order</option>
+        <option value="Indoor Play Area Setup">Indoor Play Area Setup</option>
+        <option value="Franchise / Business Inquiry">Franchise / Business Inquiry</option>
+        <option value="Support / After-Sales">Support / After-Sales</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        required
+        className="rounded-md border border-[#00000020] bg-white px-4 py-3 text-sm outline-none focus:border-[#F15D87] transition"
+      />
+
+      <input
+        type="tel"
+        name="phone"
+        placeholder="Phone Number"
+        className="rounded-md border border-[#00000020] bg-white px-4 py-3 text-sm outline-none focus:border-[#F15D87] transition"
+      />
+
+      <input
+        type="text"
+        name="location"
+        placeholder="Location"
+        className="rounded-md border border-[#00000020] bg-white px-4 py-3 text-sm outline-none focus:border-[#F15D87] transition"
+      />
+
+      <textarea
+        name="message"
+        placeholder="Your message"
+        rows={5}
+        className="rounded-md border border-[#00000020] bg-white px-4 py-3 text-sm outline-none focus:border-[#F15D87] transition resize-none"
+      />
+
+      <button
+        type="submit"
+        disabled={status === "loading"}
+        className="self-start rounded-full bg-[#F15D87] hover:bg-[#e04578] transition text-white text-sm sm:text-base font-bold px-8 sm:px-10 py-3 disabled:opacity-60"
+      >
+        {status === "loading" ? "Sending..." : "Send"}
+      </button>
+
+      {status === "error" && (
+        <p className="text-red-600 text-sm font-medium">
+          Something went wrong. Please try again or call us directly.
+        </p>
+      )}
+    </form>
+  );
+
+  if (formOnly) {
+    return <div className="mb-8 rounded-[16px] bg-[#FBF3E9] px-5 pb-8 pt-1 sm:px-8">{form}</div>;
+  }
 
   return (
     <section className="relative overflow-hidden bg-white">
@@ -108,97 +206,7 @@ export default function ContactFormSection() {
             </div>
 
             {/* Form */}
-            <form
-              onSubmit={handleSubmit}
-              className="mt-8 sm:mt-10 max-w-[700px] mx-auto flex flex-col gap-4"
-            >
-              {/* 🛑 Honeypot / Bot-check field — screen reader + real users ko nahi dikhega */}
-              <input
-                type="checkbox"
-                name="botcheck"
-                className="hidden"
-                style={{ display: "none" }}
-                tabIndex={-1}
-                autoComplete="off"
-              />
-
-              <div className="grid sm:grid-cols-2 gap-4">
-                <input
-                  type="text"
-                  name="first_name"
-                  placeholder="First Name"
-                  required
-                  className="rounded-md border border-[#00000020] bg-white px-4 py-3 text-sm outline-none focus:border-[#F15D87] transition"
-                />
-                <input
-                  type="text"
-                  name="last_name"
-                  placeholder="Last Name"
-                  className="rounded-md border border-[#00000020] bg-white px-4 py-3 text-sm outline-none focus:border-[#F15D87] transition"
-                />
-              </div>
-
-              <select
-                name="subject"
-                required
-                defaultValue=""
-                className="rounded-md border border-[#00000020] bg-white px-4 py-3 text-sm outline-none focus:border-[#F15D87] transition text-[#5F5F5F]"
-              >
-                <option value="" disabled>
-                  Select Subject
-                </option>
-                <option value="General Inquiry">General Inquiry</option>
-                <option value="Product Inquiry">Product Inquiry</option>
-                <option value="Bulk / Wholesale Order">Bulk / Wholesale Order</option>
-                <option value="Indoor Play Area Setup">Indoor Play Area Setup</option>
-                <option value="Franchise / Business Inquiry">Franchise / Business Inquiry</option>
-                <option value="Support / After-Sales">Support / After-Sales</option>
-                <option value="Other">Other</option>
-              </select>
-
-              <input
-                type="email"
-                name="email"
-                placeholder="Email"
-                required
-                className="rounded-md border border-[#00000020] bg-white px-4 py-3 text-sm outline-none focus:border-[#F15D87] transition"
-              />
-
-              <input
-                type="tel"
-                name="phone"
-                placeholder="Phone Number"
-                className="rounded-md border border-[#00000020] bg-white px-4 py-3 text-sm outline-none focus:border-[#F15D87] transition"
-              />
-
-              <input
-                type="text"
-                name="location"
-                placeholder="Location"
-                className="rounded-md border border-[#00000020] bg-white px-4 py-3 text-sm outline-none focus:border-[#F15D87] transition"
-              />
-
-              <textarea
-                name="message"
-                placeholder="Your message"
-                rows={5}
-                className="rounded-md border border-[#00000020] bg-white px-4 py-3 text-sm outline-none focus:border-[#F15D87] transition resize-none"
-              />
-
-              <button
-                type="submit"
-                disabled={status === "loading"}
-                className="self-start rounded-full bg-[#F15D87] hover:bg-[#e04578] transition text-white text-sm sm:text-base font-bold px-8 sm:px-10 py-3 disabled:opacity-60"
-              >
-                {status === "loading" ? "Sending..." : "Send"}
-              </button>
-
-              {status === "error" && (
-                <p className="text-red-600 text-sm font-medium">
-                  Something went wrong. Please try again or call us directly.
-                </p>
-              )}
-            </form>
+            {form}
           </div>
         </div>
       </div>

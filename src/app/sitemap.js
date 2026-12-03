@@ -28,7 +28,7 @@ export default function sitemap() {
   // Dynamic blog detail pages — blogs.js se automatically aa jayenge
   const blogRoutes = blogs.map((blog) => ({
     url: `${BASE_URL}/blog/${blog.slug}`,
-    lastModified: new Date(blog.date),
+    lastModified: blog.date,
     changeFrequency: "daily",
     priority: 0.6,
   }));

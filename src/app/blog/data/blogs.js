@@ -1,4 +1,7 @@
+import { softPlayAreaCostBlog } from "./softPlayAreaCostBlog";
+
 export const blogs = [
+  softPlayAreaCostBlog,
   {
     slug: "childrens-soft-play-equipment-manufacturer-in-india",
     title: "Children's Soft Play Equipment Manufacturer in India – Maskeen Toys",
@@ -1928,7 +1931,10 @@ export const blogs = [
 
 // Latest blog sabse pehle — date ke hisaab se newest-first sort
 export function getSortedBlogs() {
-  return [...blogs].sort((a, b) => new Date(b.date) - new Date(a.date));
+  return [...blogs].sort((a, b) => {
+    if (!a.date || !b.date) return Number(Boolean(a.date)) - Number(Boolean(b.date));
+    return new Date(b.date) - new Date(a.date);
+  });
 }
 
 export function getBlogBySlug(slug) {

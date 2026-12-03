@@ -88,7 +88,7 @@ export default function IndoorPlayAreaSetupPage() {
         bgImage="/products/step-slide-set-5-pcs.webp"
       />
 
-      <ProductGrid products={products} />
+      <ProductGrid products={products} enableProductActions />
 
       <IndoorPlayAreaInfoSection />
     </>

@@ -103,9 +103,9 @@ export default async function BlogDetailPage({ params }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blog.schema || articleSchema).replace(/</g, "\\u003c") }}
       />
-      {faqSchema && (
+      {!blog.schema && faqSchema && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -137,10 +137,12 @@ export default async function BlogDetailPage({ params }) {
           </h1>
 
           <div className="mt-4 flex items-center gap-5 text-white text-xs sm:text-sm">
-            <span className="flex items-center gap-1.5">
-              <Calendar size={14} />
-              {formatDate(blog.date)}
-            </span>
+            {blog.date && (
+              <span className="flex items-center gap-1.5">
+                <Calendar size={14} />
+                {formatDate(blog.date)}
+              </span>
+            )}
             <span className="flex items-center gap-1.5">
               <User size={14} />
               {blog.author}

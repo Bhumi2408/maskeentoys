@@ -1,8 +1,10 @@
 import Image from "next/image";
+import ContactFormSection from "../components/contact/ContactFormSection";
+import QuoteButton from "../components/QuoteButton";
 
 function parseInline(text) {
   const parts = [];
-  const regex = /(\*\*(.+?)\*\*)|(\[(.+?)\]\((.+?)\))/g;
+  const regex = /(\*\*(.+?)\*\*)|(\[(.+?)\]\((.+?)\))|(\{\{enquire\}\})/g;
   let lastIndex = 0;
   let match;
   let key = 0;
@@ -33,6 +35,8 @@ function parseInline(text) {
           {match[4]}
         </a>
       );
+    } else if (match[6]) {
+      parts.push(<QuoteButton key={key++} label="ENQUIRE NOW" variant="enquiry" />);
     }
 
     lastIndex = regex.lastIndex;
@@ -56,7 +60,7 @@ export default function BlogContentRenderer({ content }) {
                 key={index}
                 className="text-[15px] sm:text-[17px] text-[#3d3d3d] leading-[1.8] mb-5"
               >
-                {parseInline(block.text)}
+                {block.italic ? <em>{parseInline(block.text)}</em> : parseInline(block.text)}
               </p>
             );
 
@@ -111,20 +115,36 @@ export default function BlogContentRenderer({ content }) {
               </h6>
             );
 
-          case "list":
+          case "form":
+            return <ContactFormSection key={index} formOnly />;
+
+          case "enquiry":
             return (
-              <ul key={index} className="mb-7 flex flex-col gap-3 rounded-[16px] bg-[#FBF9F3] px-5 sm:px-7 py-5 sm:py-6">
+              <div key={index} className="mb-5">
+                <QuoteButton label="ENQUIRE NOW" variant="enquiry" />
+              </div>
+            );
+
+          case "list": {
+            const List = block.ordered ? "ol" : "ul";
+            return (
+              <List key={index} className="mb-7 flex flex-col gap-3 rounded-[16px] bg-[#FBF9F3] px-5 sm:px-7 py-5 sm:py-6">
                 {block.items.map((item, i) => (
                   <li
                     key={i}
                     className="flex items-start gap-3 text-[15px] sm:text-[17px] text-[#3d3d3d] leading-[1.7]"
                   >
-                    <span className="mt-[0.6em] w-2 h-2 rounded-full bg-[#F15D87] shrink-0" />
+                    {block.ordered ? (
+                      <span aria-hidden="true" className="shrink-0 font-bold text-[#F15D87]">{i + 1}.</span>
+                    ) : (
+                      <span className="mt-[0.6em] w-2 h-2 rounded-full bg-[#F15D87] shrink-0" />
+                    )}
                     <span>{parseInline(item)}</span>
                   </li>
                 ))}
-              </ul>
+              </List>
             );
+          }
 
           case "table":
             return (
@@ -193,7 +213,7 @@ export default function BlogContentRenderer({ content }) {
                 className="mb-4 rounded-[14px] sm:rounded-[16px] bg-[#FDEEF1] border border-[#F6D3DE] px-5 sm:px-6 py-4 sm:py-5"
               >
                 <p className="flex items-start gap-2.5 font-bold text-[#1a1a1a] text-[15px] sm:text-[17px] leading-snug">
-                  <span className="text-[#F15D87] shrink-0">Q.</span>
+                  {block.showPrefix !== false && <span className="text-[#F15D87] shrink-0">Q.</span>}
                   {parseInline(block.question)}
                 </p>
                 <p className="mt-2.5 pl-6 text-[15px] sm:text-[16px] text-[#4a4a4a] leading-[1.7]">
