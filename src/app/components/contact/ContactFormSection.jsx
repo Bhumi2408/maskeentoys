@@ -53,7 +53,7 @@ export default function ContactFormSection({ formOnly = false }) {
   const form = (
     <form
       onSubmit={handleSubmit}
-      className="mt-8 sm:mt-10 max-w-[700px] mx-auto flex flex-col gap-4"
+      className={`mx-auto flex flex-col ${formOnly ? "mb-8 max-w-[520px] gap-3" : "mt-8 sm:mt-10 max-w-[700px] gap-4"}`}
     >
       {/* 🛑 Honeypot / Bot-check field — screen reader + real users ko nahi dikhega */}
       <input
@@ -65,7 +65,7 @@ export default function ContactFormSection({ formOnly = false }) {
         autoComplete="off"
       />
 
-      <div className="grid sm:grid-cols-2 gap-4">
+      <div className={`grid sm:grid-cols-2 ${formOnly ? "gap-3" : "gap-4"}`}>
         <input
           type="text"
           name="first_name"
@@ -124,7 +124,7 @@ export default function ContactFormSection({ formOnly = false }) {
       <textarea
         name="message"
         placeholder="Your message"
-        rows={5}
+        rows={formOnly ? 3 : 5}
         className="rounded-md border border-[#00000020] bg-white px-4 py-3 text-sm outline-none focus:border-[#F15D87] transition resize-none"
       />
 
@@ -145,7 +145,7 @@ export default function ContactFormSection({ formOnly = false }) {
   );
 
   if (formOnly) {
-    return <div className="mb-8 rounded-[16px] bg-[#FBF3E9] px-5 pb-8 pt-1 sm:px-8">{form}</div>;
+    return form;
   }
 
   return (

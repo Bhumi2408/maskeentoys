@@ -31,6 +31,11 @@ export const softPlayAreaCostBlog = {
       text: "Contact [Maskeen Toys](https://www.playareamanufacturer.com/contact) for customised soft play equipment and indoor play area solutions. Share your available space, preferred design and budget to get a quotation based on your requirements."
     },
     {
+      type: "image",
+      src: "/blog/blog-5.jpeg",
+      alt: "Children's soft play area"
+    },
+    {
       type: "form"
     },
     {
