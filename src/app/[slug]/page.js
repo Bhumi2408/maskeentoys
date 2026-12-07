@@ -36,8 +36,30 @@ export default async function LandingPage({ params }) {
 
   if (!page) notFound();
 
+  // Page me FAQs hai to FAQPage schema bhi add hoga
+  const faqs = page.content.filter((block) => block.type === "faq");
+  const faqSchema = faqs.length > 0 && {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `https://www.playareamanufacturer.com/${page.slug}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question.trim(),
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer.replace(/\*\*(.+?)\*\*/g, "$1").replace(/\[(.+?)\]\((.+?)\)/g, "$1"),
+      },
+    })),
+  };
+
   return (
     <>
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
 
       <PageBanner title={page.title} bgImage={page.image} compactTitle />
 

@@ -11,7 +11,9 @@ import {
   MapPin,
   Wallet,
   ChevronDown,
+  MessageCircle,
 } from "lucide-react";
+import QuoteButton from "./QuoteButton";
 
 const whyChooseUs = [
   "High-quality, non-toxic, and child-safe materials",
@@ -92,19 +94,27 @@ const faqs = [
   },
 ];
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://www.playareamanufacturer.com/indoor-play-area-setup-in-delhi#faq",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
 const sectionContainer = "mx-auto max-w-[1440px] px-3 sm:px-5 lg:px-6";
 
-export default function IndoorPlayAreaInfoSection() {
-  const [openFaq, setOpenFaq] = useState(0);
-
+// Hero ke turant baad wala intro — page ka H1 yahi hai
+export function IndoorPlayAreaIntro() {
   return (
-    <>
-      {/* ================= INTRO ================= */}
       <section className="bg-[#FBF9F3] py-10 sm:py-12 lg:py-16">
         <div className={sectionContainer}>
-          <h2 className="text-center font-love text-[#21324A] text-[26px] sm:text-[36px] md:text-[42px] leading-[1.15]">
+          <h1 className="text-center font-love text-[#21324A] text-[26px] sm:text-[36px] md:text-[42px] leading-[1.15]">
             Best Indoor Play Area Setup in Delhi - Maskeen Toys
-          </h2>
+          </h1>
 
           <p className="mx-auto mt-6 max-w-5xl text-center text-base leading-7 text-[#5F5F5F]">
             If you are planning to build a fun, interactive, and safe indoor
@@ -132,6 +142,18 @@ export default function IndoorPlayAreaInfoSection() {
           </p>
         </div>
       </section>
+  );
+}
+
+export default function IndoorPlayAreaInfoSection() {
+  const [openFaq, setOpenFaq] = useState(0);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
 
       {/* ================= WHY CHOOSE US ================= */}
       <section className="bg-white py-10 sm:py-12 lg:py-16">
@@ -208,6 +230,18 @@ export default function IndoorPlayAreaInfoSection() {
                 equipment and safety-focused designs to deliver soft play zones
                 according to your space and requirements.
               </p>
+              <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                <a
+                  href="https://wa.me/919811644688"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1fb857] transition text-white text-sm sm:text-base font-bold tracking-wide px-8 py-3"
+                >
+                  <MessageCircle size={18} />
+                  WhatsApp Us
+                </a>
+                <QuoteButton label="Get Free Quote" />
+              </div>
             </div>
             <div className="relative aspect-[16/10] lg:aspect-auto">
               <Image

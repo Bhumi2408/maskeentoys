@@ -1,6 +1,8 @@
-import IndoorPlayAreaInfoSection from "../components/IndoorPlayAreaInfoSection";
+import IndoorPlayAreaInfoSection, { IndoorPlayAreaIntro } from "../components/IndoorPlayAreaInfoSection";
 import PageBanner from "../components/PageBanner";
 import ProductGrid from "../components/ProductGrid";
+
+const PAGE_URL = "https://www.playareamanufacturer.com/indoor-play-area-setup-in-delhi";
 
 export const metadata = {
   title: "Best Indoor Play Area Setup in Delhi - Maskeen Toys",
@@ -14,81 +16,140 @@ export const metadata = {
     "softplay zone contractor in india",
   ],
   alternates: {
-    canonical: "https://www.playareamanufacturer.com/indoor-play-area-setup-in-delhi",
+    canonical: PAGE_URL,
   },
 };
 
-const products = [
-    { image: "/products/product1.webp", title: "SLIDER-7 PCS" },
-    { image: "/products/product2.webp", title: "ROLL SET-7 PCS" },
-    { image: "/products/product3.webp", title: "HURDLE CLIMBER" },
-    { image: "/products/product4.webp", title: "BEAM SET-6 PCS" },
-    { image: "/products/product5.webp", title: "4 STEP SLIDER" },
-    { image: "/products/product6.webp", title: "HEXAGON SET" },
-    { image: "/products/product7.webp", title: "SOFT ROCKER" },
-    { image: "/products/product8.webp", title: "ROUND SET-6 PCS" },
-    { image: "/products/product9.webp", title: "TUBE SIDE SET" },
-    { image: "/products/product10.webp", title: "CLIMBER SET" },
-    { image: "/products/product11.webp", title: "TODDLER SET" },
-    { image: "/products/product12.webp", title: "ROLL SET-6 PCS" },
-    { image: "/products/product13.webp", title: "SLIDER-4 PCS" },
-    { image: "/products/product14.webp", title: "BALL POOL SET" },
-    { image: "/products/product15.webp", title: "FOAM HUT-14 PCS" },
-    { image: "/products/product16.webp", title: "NAVY SHIP PLAY SET" },
-    { image: "/products/product17.webp", title: "BALL POOL COMBO" },
-    { image: "/products/product18.webp", title: "CURVE SET-9 PCS" },
-    { image: "/products/product19.webp", title: "CENTER SET" },
-    { image: "/products/product20.webp", title: "SOFT CRESCENT" },
-    { image: "/products/product21.webp", title: "HOUSE SET" },
-    { image: "/products/product22.webp", title: "STEP SLIDE SET-5 PCS" },
-    { image: "/products/product23.webp", title: "SOFT COROUSEL" },
-    { image: "/products/product24.webp", title: "MULTI CLIMBER" },
-    { image: "/products/product25.webp", title: "SOFT COROUSEL" },
-    { image: "/products/product26.webp", title: "PLAYAREA 1" },
-    { image: "/products/product27.webp", title: "PLAYAREA 2" },
-    { image: "/products/product28.webp", title: "PLAYAREA 3" },
-    { image: "/products/product29.webp", title: "PLAYAREA 4" },
-    { image: "/products/product30.webp", title: "PLAYAREA 5" },
-    { image: "/products/product31.webp", title: "PLAYAREA 6" },
-    { image: "/products/product32.webp", title: "PLAYAREA 7" },
-    { image: "/products/product33.webp", title: "PLAYAREA 8" },
-    { image: "/products/product34.webp", title: "PLAYAREA 9" },
-    { image: "/products/product35.webp", title: "SLIDER-7 PCS" },
-    { image: "/products/product36.webp", title: "ROLL SET-7 PCS" },
-    { image: "/products/product37.webp", title: "SLIDER-7 PCS" },
-    { image: "/products/product38.webp", title: "ROLL SET-7 PCS" },
-    { image: "/products/product39.webp", title: "SLIDER-7 PCS" },
-    { image: "/products/product40.webp", title: "ROLL SET-7 PCS" },
-    { image: "/products/product41.webp", title: "SLIDER-7 PCS" },
-    { image: "/products/product42.webp", title: "ROLL SET-7 PCS" },
-    { image: "/products/product43.webp", title: "SLIDER-7 PCS" },
-    { image: "/products/product44.webp", title: "SLIDER-7 PCS" },
-    { image: "/products/product45.webp", title: "ROLL SET-7 PCS" },
-    { image: "/products/product46.webp", title: "SLIDER-7 PCS" },
-    { image: "/products/product47.webp", title: "ROLL SET-7 PCS" },
-    { image: "/products/product48.webp", title: "SLIDER-7 PCS" },
-    { image: "/products/product49.webp", title: "ROLL SET-7 PCS" },
-    { image: "/products/product50.webp", title: "SLIDER-7 PCS" },
-    { image: "/products/product51.webp", title: "ROLL SET-7 PCS" },
-    { image: "/products/product52.webp", title: "SLIDER-7 PCS" },
-    { image: "/products/product53.webp", title: "ROLL SET-7 PCS" },
-    { image: "/products/product54.webp", title: "SLIDER-7 PCS" },
-    { image: "/products/product55.webp", title: "ROLL SET-7 PCS" },
-    { image: "/products/product56.webp", title: "SLIDER-7 PCS" },
-    { image: "/products/product57.webp", title: "ROLL SET-7 PCS" },
-    { image: "/products/product58.webp", title: "TUNNEL SET" },
-    { image: "/products/product59.webp", title: "PLAYAREA 10" },
+// Products category-wise — har category ek alag line me dikhegi
+const p = (n, title) => ({ image: `/products/product${n}.webp`, title });
+
+const categories = [
+  {
+    title: "Slider Sets",
+    products: [
+      p(1, "SLIDER-7 PCS"),
+      p(13, "SLIDER-4 PCS"),
+      p(5, "4 STEP SLIDER"),
+      p(22, "STEP SLIDE SET-5 PCS"),
+      p(9, "TUBE SIDE SET"),
+      ...[35, 37, 39, 41, 43, 44, 46, 48, 50, 52, 54, 56].map((n) => p(n, "SLIDER-7 PCS")),
+    ],
+  },
+  {
+    title: "Roll Sets",
+    products: [
+      p(2, "ROLL SET-7 PCS"),
+      p(12, "ROLL SET-6 PCS"),
+      ...[36, 38, 40, 42, 45, 47, 49, 51, 53, 55, 57].map((n) => p(n, "ROLL SET-7 PCS")),
+    ],
+  },
+  {
+    title: "Climbers & Beam Sets",
+    products: [
+      p(10, "CLIMBER SET"),
+      p(24, "MULTI CLIMBER"),
+      p(3, "HURDLE CLIMBER"),
+      p(4, "BEAM SET-6 PCS"),
+    ],
+  },
+  {
+    title: "Ball Pools",
+    products: [p(14, "BALL POOL SET"), p(17, "BALL POOL COMBO")],
+  },
+  {
+    title: "Soft Rockers & Carousels",
+    products: [p(7, "SOFT ROCKER"), p(23, "SOFT COROUSEL"), p(25, "SOFT COROUSEL")],
+  },
+  {
+    title: "Soft Shape & Toddler Sets",
+    products: [
+      p(11, "TODDLER SET"),
+      p(6, "HEXAGON SET"),
+      p(8, "ROUND SET-6 PCS"),
+      p(18, "CURVE SET-9 PCS"),
+      p(19, "CENTER SET"),
+      p(20, "SOFT CRESCENT"),
+    ],
+  },
+  {
+    title: "Foam Huts, Tunnels & Theme Sets",
+    products: [
+      p(15, "FOAM HUT-14 PCS"),
+      p(21, "HOUSE SET"),
+      p(58, "TUNNEL SET"),
+      p(16, "NAVY SHIP PLAY SET"),
+    ],
+  },
+  {
+    title: "Complete Play Area Setups",
+    products: [
+      ...[26, 27, 28, 29, 30, 31, 32, 33, 34].map((n, i) => p(n, `PLAYAREA ${i + 1}`)),
+      p(59, "PLAYAREA 10"),
+    ],
+  },
 ];
+
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      name: "Indoor Play Area Setup in Delhi",
+      serviceType: "Indoor play area and soft play zone setup",
+      description: metadata.description,
+      url: PAGE_URL,
+      provider: {
+        "@type": "Organization",
+        name: "Maskeen Toys",
+        url: "https://www.playareamanufacturer.com/",
+        telephone: "+91-98116-44688",
+      },
+      areaServed: [
+        { "@type": "City", name: "Delhi" },
+        { "@type": "Country", name: "India" },
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Indoor Play Area Equipment",
+        itemListElement: categories.map((category) => ({
+          "@type": "OfferCatalog",
+          name: category.title,
+          itemListElement: [...new Set(category.products.map((item) => item.title))].map((title) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Product", name: title },
+          })),
+        })),
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.playareamanufacturer.com/" },
+        { "@type": "ListItem", position: 2, name: "Indoor Play Area Setup in Delhi", item: PAGE_URL },
+      ],
+    },
+  ],
+};
 
 export default function IndoorPlayAreaSetupPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
+      />
+
       <PageBanner
         title="Indoor Play Area Setup in Delhi"
         bgImage="/products/step-slide-set-5-pcs.webp"
+        titleTag="p"
       />
 
-      <ProductGrid products={products} enableProductActions />
+      <IndoorPlayAreaIntro />
+
+      <ProductGrid categories={categories} enableProductActions />
 
       <IndoorPlayAreaInfoSection />
     </>
